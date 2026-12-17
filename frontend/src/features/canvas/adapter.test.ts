@@ -115,6 +115,7 @@ describe("canvas chaos visuals mapping", () => {
           cacheHitRatio: 0.75,
           failedNodeIds: ["node-002"],
         },
+        smartRedirectsCount: 0,
         totalIncomingRps: 1000,
         deliveredRps: 0,
         droppedRps: 1000,
