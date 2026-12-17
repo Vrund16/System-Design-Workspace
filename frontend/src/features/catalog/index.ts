@@ -1,0 +1,1 @@
+export { CatalogPanel, type CatalogPanelProps } from "./CatalogPanel";
