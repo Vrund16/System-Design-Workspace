@@ -1,0 +1,2073 @@
+{
+  "projects": [
+    {
+      "id": "c1a200fe-2983-4ba8-9e8d-d2aee85d99c1",
+      "owner_token": "a3e9b974-86e6-4c10-9127-655d9fab4102",
+      "name": "E-Commerce System",
+      "description": "This system is purely for testing this product nothing else :)",
+      "architecture_json": {
+        "schema_version": 1,
+        "nodes": [
+          {
+            "id": "node-001",
+            "type": "service",
+            "category": "Compute",
+            "name": "Catalog & Order API",
+            "technology": "FastAPI",
+            "description": "A backend REST or gRPC service handling business logic.",
+            "position": {
+              "x": 265.25797794591944,
+              "y": 156.34004611511858
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "timeout_ms": 2000,
+              "replicas": 2
+            }
+          },
+          {
+            "id": "node-002",
+            "type": "worker",
+            "category": "Compute",
+            "name": "Fulfillment Worker",
+            "technology": "Celery",
+            "description": "An async worker that processes jobs from a queue.",
+            "position": {
+              "x": 435.9769263054889,
+              "y": 390.72791977311385
+            },
+            "properties": {
+              "template_id": "worker"
+            }
+          },
+          {
+            "id": "node-004",
+            "type": "cache",
+            "category": "Data",
+            "name": "Cache",
+            "technology": "Redis",
+            "description": "In-memory cache for session storage and hot data.",
+            "position": {
+              "x": 588.613801430864,
+              "y": 284.76503660087536
+            },
+            "properties": {
+              "template_id": "cache",
+              "hit_ratio_pct": 80
+            }
+          },
+          {
+            "id": "node-005",
+            "type": "queue",
+            "category": "Messaging",
+            "name": "Message Queue",
+            "technology": "RabbitMQ",
+            "description": "A durable queue for async task dispatching.",
+            "position": {
+              "x": 128.47703065377908,
+              "y": 389.274717470131
+            },
+            "properties": {
+              "template_id": "message-queue"
+            }
+          },
+          {
+            "id": "node-006",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Entry point that routes, rate-limits, and authenticates API calls.",
+            "position": {
+              "x": 15.004481926840974,
+              "y": 55.18511621431122
+            },
+            "properties": {
+              "template_id": "api-gateway"
+            }
+          },
+          {
+            "id": "node-007",
+            "type": "actor",
+            "category": "External",
+            "name": "User / Actor",
+            "technology": "Web Browser / Mobile Client",
+            "description": "A human user or external actor interacting with the system.",
+            "position": {
+              "x": -90.93645686150107,
+              "y": 199.06334036128266
+            },
+            "properties": {
+              "template_id": "user"
+            }
+          },
+          {
+            "id": "node-008",
+            "type": "database",
+            "category": "Data",
+            "name": "Relational Database",
+            "technology": "PostgreSQL",
+            "description": "A SQL database for structured, relational data.",
+            "position": {
+              "x": 579.5905571411965,
+              "y": 167.96652499844893
+            },
+            "properties": {
+              "template_id": "relational-database",
+              "cost_purchasing_auto": true
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-003",
+            "source": "node-001",
+            "target": "node-004",
+            "label": "Redis GET/SET",
+            "type": "cache",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-004",
+            "source": "node-001",
+            "target": "node-008",
+            "label": "SQL",
+            "type": "sql",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 513,
+                  "y": 123
+                },
+                {
+                  "x": 469,
+                  "y": 132
+                },
+                {
+                  "x": 530,
+                  "y": 123
+                },
+                {
+                  "x": 513,
+                  "y": 121
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-005",
+            "source": "node-001",
+            "target": "node-005",
+            "label": "OrderCreated",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-006",
+            "source": "node-005",
+            "target": "node-002",
+            "label": "Consume",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-007",
+            "source": "node-007",
+            "target": "node-006",
+            "label": "HTTPS",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-008",
+            "source": "node-006",
+            "target": "node-001",
+            "label": "REST",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          }
+        ],
+        "canvas_settings": {}
+      },
+      "created_at": "2026-11-30T18:58:37.896177+00:00",
+      "updated_at": "2026-12-16T17:09:53.978706+00:00"
+    },
+    {
+      "id": "ddc2864c-291b-4287-b04b-c450a517902b",
+      "owner_token": "a3e9b974-86e6-4c10-9127-655d9fab4102",
+      "name": "Global Cloud Commerce & Real-Time FinTech Super-App (\"OmniCloud\")",
+      "description": "This end-to-end reference system uses all 32 catalog components in a realistic, left-to-right 6-column grid so nothing overlaps and every sync, async, caching, security, and sideband telemetry path is exercised.",
+      "architecture_json": {
+        "schema_version": 1,
+        "nodes": [
+          {
+            "id": "node-001",
+            "type": "actor",
+            "category": "External",
+            "name": "End Shop Users",
+            "technology": "Consumer",
+            "description": "A human user or external actor interacting with the system.",
+            "position": {
+              "x": 80.0,
+              "y": 200.0
+            },
+            "properties": {
+              "template_id": "user"
+            }
+          },
+          {
+            "id": "node-002",
+            "type": "application",
+            "category": "Compute",
+            "name": "Web & Mobile Storefront",
+            "technology": "React",
+            "description": "A client-side web application served to end users.",
+            "position": {
+              "x": 80.0,
+              "y": 420.0
+            },
+            "properties": {
+              "template_id": "frontend-app"
+            }
+          },
+          {
+            "id": "node-003",
+            "type": "external",
+            "category": "External",
+            "name": "Stripe & Carrier APIs",
+            "technology": "REST / GraphQL",
+            "description": "A third-party API or partner service dependency.",
+            "position": {
+              "x": 80.0,
+              "y": 760.0
+            },
+            "properties": {
+              "template_id": "external-api"
+            }
+          },
+          {
+            "id": "node-004",
+            "type": "cdn",
+            "category": "Networking",
+            "name": "Global Edge CDN",
+            "technology": "CloudFront",
+            "description": "Content delivery network for static assets and edge caching.",
+            "position": {
+              "x": 380.0,
+              "y": 80.0
+            },
+            "properties": {
+              "template_id": "cdn"
+            }
+          },
+          {
+            "id": "node-005",
+            "type": "auth",
+            "category": "Security",
+            "name": "Edge WAF Shield",
+            "technology": "Cloudflare WAF / AWS WAF",
+            "description": "Inspects HTTP/S traffic at the edge to block malicious payloads, bots, and L7 attacks.",
+            "position": {
+              "x": 380.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "waf-firewall"
+            }
+          },
+          {
+            "id": "node-006",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Token-Bucket Limiter",
+            "technology": "Token Bucket / Envoy",
+            "description": "Enforces per-client request quotas to protect downstream services from traffic spikes.",
+            "position": {
+              "x": 380.0,
+              "y": 440.0
+            },
+            "properties": {
+              "template_id": "rate-limiter"
+            }
+          },
+          {
+            "id": "node-007",
+            "type": "auth",
+            "category": "Security",
+            "name": "SSO / OIDC Provider",
+            "technology": "Keycloak / Auth0 / Okta",
+            "description": "Centralized SSO, OIDC token validation, and RBAC policy enforcement.",
+            "position": {
+              "x": 380.0,
+              "y": 620.0
+            },
+            "properties": {
+              "template_id": "auth-idp"
+            }
+          },
+          {
+            "id": "node-008",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Unified API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Entry point that routes, rate-limits, and authenticates API calls.",
+            "position": {
+              "x": 700.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "api-gateway"
+            }
+          },
+          {
+            "id": "node-009",
+            "type": "load-balancer",
+            "category": "Networking",
+            "name": "Internal L7 ALB",
+            "technology": "NGINX",
+            "description": "Distributes traffic across service replicas.",
+            "position": {
+              "x": 700.0,
+              "y": 440.0
+            },
+            "properties": {
+              "template_id": "load-balancer"
+            }
+          },
+          {
+            "id": "node-010",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Istio mTLS Mesh",
+            "technology": "Istio / Linkerd",
+            "description": "Sidecar proxy layer providing mTLS, retries, traffic splitting, and telemetry.",
+            "position": {
+              "x": 700.0,
+              "y": 620.0
+            },
+            "properties": {
+              "template_id": "service-mesh"
+            }
+          },
+          {
+            "id": "node-011",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Payment Circuit Breaker",
+            "technology": "Resilience4j / Istio",
+            "description": "Trips open during upstream degradation to fail fast and prevent cascading outages.",
+            "position": {
+              "x": 700.0,
+              "y": 800.0
+            },
+            "properties": {
+              "template_id": "circuit-breaker"
+            }
+          },
+          {
+            "id": "node-012",
+            "type": "auth",
+            "category": "Security",
+            "name": "Session & Token Auth",
+            "technology": "OAuth 2.0 / OIDC",
+            "description": "Handles authentication and token issuance.",
+            "position": {
+              "x": 700.0,
+              "y": 940.0
+            },
+            "properties": {
+              "template_id": "auth-service"
+            }
+          },
+          {
+            "id": "node-013",
+            "type": "service",
+            "category": "Compute",
+            "name": "Checkout & Order API 1",
+            "technology": "FastAPI",
+            "description": "A backend REST or gRPC service handling business logic.",
+            "position": {
+              "x": 1020.0,
+              "y": 160.0
+            },
+            "properties": {
+              "template_id": "backend-service"
+            }
+          },
+          {
+            "id": "node-014",
+            "type": "service",
+            "category": "Compute",
+            "name": "Checkout & Order API 2",
+            "technology": "FastAPI",
+            "description": "A backend REST or gRPC service handling business logic.",
+            "position": {
+              "x": 1020.0,
+              "y": 340.0
+            },
+            "properties": {
+              "template_id": "backend-service"
+            }
+          },
+          {
+            "id": "node-015",
+            "type": "function",
+            "category": "Compute",
+            "name": "Fraud & Webhook Lambda",
+            "technology": "AWS Lambda",
+            "description": "An event-driven function that scales to zero.",
+            "position": {
+              "x": 1020.0,
+              "y": 520.0
+            },
+            "properties": {
+              "template_id": "serverless-function"
+            }
+          },
+          {
+            "id": "node-016",
+            "type": "worker",
+            "category": "Compute",
+            "name": "Fulfillment Worker",
+            "technology": "Celery",
+            "description": "An async worker that processes jobs from a queue.",
+            "position": {
+              "x": 1020.0,
+              "y": 700.0
+            },
+            "properties": {
+              "template_id": "worker"
+            }
+          },
+          {
+            "id": "node-017",
+            "type": "secrets",
+            "category": "Security",
+            "name": "Cloud Vault Secrets",
+            "technology": "AWS Secrets Manager",
+            "description": "Secure storage and rotation of credentials.",
+            "position": {
+              "x": 1020.0,
+              "y": 880.0
+            },
+            "properties": {
+              "template_id": "secrets-manager"
+            }
+          },
+          {
+            "id": "node-018",
+            "type": "cache",
+            "category": "Data",
+            "name": "Session & Cart Cache",
+            "technology": "Redis",
+            "description": "In-memory cache for session storage and hot data.",
+            "position": {
+              "x": 1340.0,
+              "y": 60.0
+            },
+            "properties": {
+              "template_id": "cache"
+            }
+          },
+          {
+            "id": "node-019",
+            "type": "cache",
+            "category": "Data",
+            "name": "Redis Hot Catalog",
+            "technology": "Redis Cluster",
+            "description": "Sub-millisecond in-memory key-value store for caching, leaderboards, and pub/sub.",
+            "position": {
+              "x": 1340.0,
+              "y": 200.0
+            },
+            "properties": {
+              "template_id": "redis",
+              "replicas": 1
+            }
+          },
+          {
+            "id": "node-020",
+            "type": "streaming",
+            "category": "Messaging",
+            "name": "Core Order Event Bus",
+            "technology": "Apache Kafka",
+            "description": "Distributed partitioned commit log for durable, high-throughput event pipelines.",
+            "position": {
+              "x": 1340.0,
+              "y": 360.0
+            },
+            "properties": {
+              "template_id": "kafka"
+            }
+          },
+          {
+            "id": "node-021",
+            "type": "queue",
+            "category": "Messaging",
+            "name": "RabbitMQ Job Queue",
+            "technology": "RabbitMQ",
+            "description": "A durable queue for async task dispatching.",
+            "position": {
+              "x": 1340.0,
+              "y": 520.0
+            },
+            "properties": {
+              "template_id": "message-queue"
+            }
+          },
+          {
+            "id": "node-022",
+            "type": "streaming",
+            "category": "Messaging",
+            "name": "Telemetry Event Stream",
+            "technology": "Apache Kafka",
+            "description": "High-throughput event streaming and log aggregation.",
+            "position": {
+              "x": 1340.0,
+              "y": 680.0
+            },
+            "properties": {
+              "template_id": "event-streaming"
+            }
+          },
+          {
+            "id": "node-023",
+            "type": "monitoring",
+            "category": "Observability",
+            "name": "OTel Collector Hub",
+            "technology": "OpenTelemetry / Datadog",
+            "description": "Unified ingestion of distributed traces, metrics, and structured logs.",
+            "position": {
+              "x": 1340.0,
+              "y": 840.0
+            },
+            "properties": {
+              "template_id": "observability"
+            }
+          },
+          {
+            "id": "node-024",
+            "type": "storage",
+            "category": "Data",
+            "name": "S3 Media & Invoices",
+            "technology": "AWS S3",
+            "description": "Durable blob/object storage for files and assets.",
+            "position": {
+              "x": 1680.0,
+              "y": 60.0
+            },
+            "properties": {
+              "template_id": "object-storage"
+            }
+          },
+          {
+            "id": "node-025",
+            "type": "database",
+            "category": "Data",
+            "name": "Orders Primary SQL",
+            "technology": "PostgreSQL",
+            "description": "A SQL database for structured, relational data.",
+            "position": {
+              "x": 1680.0,
+              "y": 190.0
+            },
+            "properties": {
+              "template_id": "relational-database",
+              "replicas": 2
+            }
+          },
+          {
+            "id": "node-026",
+            "type": "database",
+            "category": "Data",
+            "name": "Catalog Read Replica",
+            "technology": "PostgreSQL Read Replica",
+            "description": "Asynchronous database replica dedicated to scaling read-heavy query traffic.",
+            "position": {
+              "x": 1680.0,
+              "y": 320.0
+            },
+            "properties": {
+              "template_id": "read-replica"
+            }
+          },
+          {
+            "id": "node-027",
+            "type": "database",
+            "category": "Data",
+            "name": "User Carts MongoDB",
+            "technology": "MongoDB",
+            "description": "A document or key-value store for flexible schemas.",
+            "position": {
+              "x": 1680.0,
+              "y": 450.0
+            },
+            "properties": {
+              "template_id": "nosql-database"
+            }
+          },
+          {
+            "id": "node-028",
+            "type": "database",
+            "category": "Data",
+            "name": "Clickstream Cassandra",
+            "technology": "Apache Cassandra",
+            "description": "Distributed wide-column NoSQL ring built for high-throughput writes and linear scale.",
+            "position": {
+              "x": 1680.0,
+              "y": 580.0
+            },
+            "properties": {
+              "template_id": "cassandra"
+            }
+          },
+          {
+            "id": "node-029",
+            "type": "database",
+            "category": "Data",
+            "name": "OpenSearch Catalog",
+            "technology": "Elasticsearch / OpenSearch",
+            "description": "Distributed inverted-index engine for low-latency full-text search and analytics.",
+            "position": {
+              "x": 1680.0,
+              "y": 710.0
+            },
+            "properties": {
+              "template_id": "search-engine"
+            }
+          },
+          {
+            "id": "node-030",
+            "type": "worker",
+            "category": "Messaging",
+            "name": "Email & Push Alerts",
+            "technology": "SES / FCM / Twilio",
+            "description": "Asynchronous fan-out worker for delivering transactional email, SMS, and push alerts.",
+            "position": {
+              "x": 1680.0,
+              "y": 840.0
+            },
+            "properties": {
+              "template_id": "notification-service"
+            }
+          },
+          {
+            "id": "node-031",
+            "type": "monitoring",
+            "category": "Observability",
+            "name": "Prometheus Metrics",
+            "technology": "Prometheus / Grafana",
+            "description": "Metrics collection, alerting, and dashboards.",
+            "position": {
+              "x": 1680.0,
+              "y": 960.0
+            },
+            "properties": {
+              "template_id": "monitoring"
+            }
+          },
+          {
+            "id": "node-032",
+            "type": "logging",
+            "category": "Observability",
+            "name": "ELK Central Logs",
+            "technology": "ELK Stack",
+            "description": "Centralised log ingestion, search, and analysis.",
+            "position": {
+              "x": 1680.0,
+              "y": 1080.0
+            },
+            "properties": {
+              "template_id": "log-aggregator"
+            }
+          },
+          {
+            "id": "node-033",
+            "type": "tracing",
+            "category": "Observability",
+            "name": "Jaeger Span Tracing",
+            "technology": "Jaeger / OpenTelemetry",
+            "description": "End-to-end request tracing across services.",
+            "position": {
+              "x": 1680.0,
+              "y": 1200.0
+            },
+            "properties": {
+              "template_id": "tracing"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-001",
+            "source": "node-001",
+            "target": "node-004",
+            "label": "Static",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-002",
+            "source": "node-001",
+            "target": "node-002",
+            "label": "App",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-003",
+            "source": "node-002",
+            "target": "node-005",
+            "label": "HTTPS",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-004",
+            "source": "node-004",
+            "target": "node-024",
+            "label": "Origin",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-005",
+            "source": "node-005",
+            "target": "node-006",
+            "label": "Inspect",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-006",
+            "source": "node-006",
+            "target": "node-008",
+            "label": "Quota Ok",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-007",
+            "source": "node-008",
+            "target": "node-007",
+            "label": "OIDC",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "left",
+              "targetHandle": "top",
+              "waypoints": [
+                {
+                  "x": 577,
+                  "y": 558
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-008",
+            "source": "node-008",
+            "target": "node-009",
+            "label": "Route",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-009",
+            "source": "node-009",
+            "target": "node-010",
+            "label": "mLTS",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-010",
+            "source": "node-010",
+            "target": "node-012",
+            "label": "AuthZ",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "left",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 564,
+                  "y": 846
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-011",
+            "source": "node-010",
+            "target": "node-013",
+            "label": "Primary",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 841,
+                  "y": 455
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-012",
+            "source": "node-010",
+            "target": "node-014",
+            "label": "Secondary",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 921,
+                  "y": 707
+                },
+                {
+                  "x": 901,
+                  "y": 548
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-013",
+            "source": "node-013",
+            "target": "node-017",
+            "label": "Secrets",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "top",
+              "waypoints": [
+                {
+                  "x": 1221,
+                  "y": 136
+                },
+                {
+                  "x": 1150,
+                  "y": 510
+                },
+                {
+                  "x": 1175,
+                  "y": 849
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-014",
+            "source": "node-013",
+            "target": "node-018",
+            "label": "Session",
+            "type": "cache",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-015",
+            "source": "node-013",
+            "target": "node-019",
+            "label": "Catalog",
+            "type": "cache",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1249,
+                  "y": 281
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-016",
+            "source": "node-013",
+            "target": "node-025",
+            "label": "Write SQL",
+            "type": "sql",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1583,
+                  "y": -53
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-017",
+            "source": "node-014",
+            "target": "node-026",
+            "label": "Read SQL",
+            "type": "sql",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1451,
+                  "y": 321
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-018",
+            "source": "node-014",
+            "target": "node-027",
+            "label": "Cart Doc",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1202,
+                  "y": 489
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-019",
+            "source": "node-014",
+            "target": "node-029",
+            "label": "Search",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "bottom",
+              "waypoints": [
+                {
+                  "x": 966,
+                  "y": 470
+                },
+                {
+                  "x": 878,
+                  "y": 818
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-020",
+            "source": "node-013",
+            "target": "node-011",
+            "label": "Pay",
+            "type": "grpc",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top",
+              "waypoints": [
+                {
+                  "x": 876,
+                  "y": 277
+                },
+                {
+                  "x": 941,
+                  "y": 286
+                },
+                {
+                  "x": 893,
+                  "y": 732
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-021",
+            "source": "node-011",
+            "target": "node-003",
+            "label": "Charge",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "left",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-022",
+            "source": "node-013",
+            "target": "node-020",
+            "label": "Orderplaced",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1288,
+                  "y": 406
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-023",
+            "source": "node-014",
+            "target": "node-021",
+            "label": "Enqueue",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1278,
+                  "y": 443
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-024",
+            "source": "node-020",
+            "target": "node-028",
+            "label": "Persist",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-025",
+            "source": "node-020",
+            "target": "node-016",
+            "label": "Consume",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "top",
+              "waypoints": [
+                {
+                  "x": 1284,
+                  "y": 516
+                },
+                {
+                  "x": 1303,
+                  "y": 509
+                },
+                {
+                  "x": 1298,
+                  "y": 637
+                },
+                {
+                  "x": 1284,
+                  "y": 640
+                },
+                {
+                  "x": 1217,
+                  "y": 645
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-026",
+            "source": "node-016",
+            "target": "node-030",
+            "label": "Notify",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1204,
+                  "y": 965
+                },
+                {
+                  "x": 1583,
+                  "y": 975
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-027",
+            "source": "node-021",
+            "target": "node-015",
+            "label": "Trigger",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "bottom",
+              "waypoints": [
+                {
+                  "x": 1249,
+                  "y": 672
+                },
+                {
+                  "x": 1176,
+                  "y": 619
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-028",
+            "source": "node-015",
+            "target": "node-024",
+            "label": "PutPDF",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "bottom",
+              "waypoints": [
+                {
+                  "x": 1645,
+                  "y": 507
+                },
+                {
+                  "x": 1798,
+                  "y": 502
+                },
+                {
+                  "x": 1965,
+                  "y": 162
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-029",
+            "source": "node-013",
+            "target": "node-023",
+            "label": "OTLP",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "top",
+              "waypoints": [
+                {
+                  "x": 1594,
+                  "y": 785
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-030",
+            "source": "node-014",
+            "target": "node-022",
+            "label": "Logs",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1236,
+                  "y": 323
+                },
+                {
+                  "x": 1247,
+                  "y": 734
+                },
+                {
+                  "x": 1293,
+                  "y": 757
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-031",
+            "source": "node-023",
+            "target": "node-031",
+            "label": "Metrics",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1505,
+                  "y": 933
+                }
+              ]
+            }
+          },
+          {
+            "id": "edge-032",
+            "source": "node-023",
+            "target": "node-033",
+            "label": "Spans",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "left",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-033",
+            "source": "node-022",
+            "target": "node-032",
+            "label": "Index",
+            "type": "async-event",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left",
+              "waypoints": [
+                {
+                  "x": 1538,
+                  "y": 1119
+                }
+              ]
+            }
+          }
+        ],
+        "canvas_settings": {}
+      },
+      "created_at": "2026-12-04T16:55:03.025139+00:00",
+      "updated_at": "2026-12-06T17:47:12.332733+00:00"
+    },
+    {
+      "id": "0860c3ce-10c4-4484-9ef1-5818059a02a5",
+      "owner_token": "a3e9b974-86e6-4c10-9127-655d9fab4102",
+      "name": "Preset-Testing",
+      "description": "",
+      "architecture_json": {
+        "schema_version": 1,
+        "nodes": [
+          {
+            "id": "preset-zt-user",
+            "type": "actor",
+            "category": "External",
+            "name": "Partner / Mobile Client",
+            "technology": "HTTPS / mTLS",
+            "description": "External API consumers.",
+            "position": {
+              "x": 80.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "user",
+              "capacity_rps": 15000,
+              "replicas": 1,
+              "base_latency_ms": 2
+            }
+          },
+          {
+            "id": "preset-zt-waf",
+            "type": "auth",
+            "category": "Security",
+            "name": "Edge WAF Firewall",
+            "technology": "Cloudflare WAF / AWS WAF",
+            "description": "Blocks OWASP Top 10 and volumetric L7 attacks.",
+            "position": {
+              "x": 300.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "waf-firewall",
+              "capacity_rps": 12000,
+              "replicas": 1,
+              "base_latency_ms": 2.5
+            }
+          },
+          {
+            "id": "preset-zt-rl",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Token-Bucket Rate Limiter",
+            "technology": "Token Bucket / Envoy",
+            "description": "Enforces per-tenant burst quotas.",
+            "position": {
+              "x": 520.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "rate-limiter",
+              "capacity_rps": 9000,
+              "replicas": 2,
+              "base_latency_ms": 1.5
+            }
+          },
+          {
+            "id": "preset-zt-gw",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Zero-Trust API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Validates JWTs and routes to internal mesh.",
+            "position": {
+              "x": 740.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "api-gateway",
+              "capacity_rps": 5000,
+              "replicas": 2,
+              "base_latency_ms": 5
+            }
+          },
+          {
+            "id": "preset-zt-idp",
+            "type": "auth",
+            "category": "Security",
+            "name": "Identity Provider (OIDC)",
+            "technology": "Keycloak / Auth0 / Okta",
+            "description": "OAuth2 token introspection and RBAC policy checks.",
+            "position": {
+              "x": 861.8953862753772,
+              "y": -68.14643172539644
+            },
+            "properties": {
+              "template_id": "auth-idp",
+              "capacity_rps": 4000,
+              "replicas": 3,
+              "base_latency_ms": 5
+            }
+          },
+          {
+            "id": "preset-zt-cb",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Payment Circuit Breaker",
+            "technology": "Resilience4j / Istio",
+            "description": "Prevents cascading failures when downstream ledger degrades.",
+            "position": {
+              "x": 980.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "circuit-breaker",
+              "capacity_rps": 8500,
+              "replicas": 2,
+              "base_latency_ms": 1.5
+            }
+          },
+          {
+            "id": "preset-zt-svc",
+            "type": "service",
+            "category": "Compute",
+            "name": "Ledger Core Service",
+            "technology": "Go / gRPC",
+            "description": "High-concurrency idempotent transaction processor.",
+            "position": {
+              "x": 1200.0,
+              "y": 220.0
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "capacity_rps": 2000,
+              "replicas": 3,
+              "base_latency_ms": 10
+            }
+          },
+          {
+            "id": "preset-zt-db",
+            "type": "database",
+            "category": "Data",
+            "name": "Ledger Primary DB",
+            "technology": "PostgreSQL",
+            "description": "Multi-AZ ACID financial ledger.",
+            "position": {
+              "x": 1440.0,
+              "y": 140.0
+            },
+            "properties": {
+              "template_id": "relational-database",
+              "capacity_rps": 900,
+              "replicas": 3,
+              "base_latency_ms": 15
+            }
+          },
+          {
+            "id": "preset-zt-mon",
+            "type": "monitoring",
+            "category": "Observability",
+            "name": "Metrics & Audit Telemetry",
+            "technology": "Prometheus / Grafana",
+            "description": "Non-blocking sideband telemetry stream.",
+            "position": {
+              "x": 1440.0,
+              "y": 320.0
+            },
+            "properties": {
+              "template_id": "monitoring",
+              "capacity_rps": 12000,
+              "replicas": 1,
+              "base_latency_ms": 1
+            }
+          },
+          {
+            "id": "node-010",
+            "type": "cache",
+            "category": "Data",
+            "name": "Redis Cache",
+            "technology": "Redis",
+            "description": "Cache-aside layer offloading frequent read queries from database.",
+            "position": {
+              "x": 1269.7041942604856,
+              "y": -19.726269315673292
+            },
+            "properties": {
+              "template_id": "redis",
+              "capacity_rps": 8500,
+              "replicas": 1,
+              "base_latency_ms": 1.5,
+              "hit_ratio_pct": 75
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-zt-1",
+            "source": "preset-zt-user",
+            "target": "preset-zt-waf",
+            "label": "HTTPS",
+            "type": "http",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-2",
+            "source": "preset-zt-waf",
+            "target": "preset-zt-rl",
+            "label": "",
+            "type": "http",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-3",
+            "source": "preset-zt-rl",
+            "target": "preset-zt-gw",
+            "label": "",
+            "type": "http",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-4",
+            "source": "preset-zt-gw",
+            "target": "preset-zt-idp",
+            "label": "Verify",
+            "type": "grpc",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-5",
+            "source": "preset-zt-gw",
+            "target": "preset-zt-cb",
+            "label": "gRPC",
+            "type": "grpc",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-6",
+            "source": "preset-zt-cb",
+            "target": "preset-zt-svc",
+            "label": "",
+            "type": "grpc",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-7",
+            "source": "preset-zt-svc",
+            "target": "preset-zt-db",
+            "label": "ACID",
+            "type": "sql",
+            "properties": {}
+          },
+          {
+            "id": "e-zt-8",
+            "source": "preset-zt-svc",
+            "target": "preset-zt-mon",
+            "label": "Metrics",
+            "type": "async-event",
+            "properties": {}
+          },
+          {
+            "id": "edge-009",
+            "source": "preset-zt-svc",
+            "target": "node-010",
+            "label": "Cache",
+            "type": "cache",
+            "properties": {
+              "waypoints": [
+                {
+                  "x": 1235,
+                  "y": 113
+                }
+              ]
+            }
+          }
+        ],
+        "canvas_settings": {}
+      },
+      "created_at": "2026-12-04T18:14:33.063892+00:00",
+      "updated_at": "2026-12-16T17:46:39.350141+00:00"
+    },
+    {
+      "id": "ed3620d0-a6ac-4cb0-a9f7-b0605cfe0262",
+      "owner_token": "a3e9b974-86e6-4c10-9127-655d9fab4102",
+      "name": "Sample_Testing",
+      "description": "",
+      "architecture_json": {
+        "schema_version": 1,
+        "nodes": [
+          {
+            "id": "preset-ev-user",
+            "type": "actor",
+            "category": "External",
+            "name": "IoT & App Producers",
+            "technology": "JSON / Protobuf",
+            "description": "Burst event emitters.",
+            "position": {
+              "x": 120.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "user",
+              "capacity_rps": 15000,
+              "replicas": 1,
+              "base_latency_ms": 2
+            }
+          },
+          {
+            "id": "preset-ev-gw",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "Ingestion Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Terminates connections and forwards payloads.",
+            "position": {
+              "x": 380.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "api-gateway",
+              "capacity_rps": 5000,
+              "replicas": 2,
+              "base_latency_ms": 5
+            }
+          },
+          {
+            "id": "preset-ev-ingest",
+            "type": "service",
+            "category": "Compute",
+            "name": "Event Collector API",
+            "technology": "FastAPI",
+            "description": "Validates schema and publishes to Kafka.",
+            "position": {
+              "x": 640.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "capacity_rps": 2200,
+              "replicas": 2,
+              "base_latency_ms": 8
+            }
+          },
+          {
+            "id": "preset-ev-kafka",
+            "type": "streaming",
+            "category": "Messaging",
+            "name": "Kafka Event Backbone",
+            "technology": "Apache Kafka",
+            "description": "Partitioned commit log smoothing write spikes.",
+            "position": {
+              "x": 900.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "kafka",
+              "capacity_rps": 9000,
+              "replicas": 1,
+              "base_latency_ms": 4,
+              "drain_rate_rps": 2500
+            }
+          },
+          {
+            "id": "preset-ev-nosql",
+            "type": "database",
+            "category": "Data",
+            "name": "Time-Series Event Store",
+            "technology": "Apache Cassandra",
+            "description": "High-write distributed wide-column storage.",
+            "position": {
+              "x": 1160.0,
+              "y": 120.0
+            },
+            "properties": {
+              "template_id": "cassandra",
+              "capacity_rps": 4200,
+              "replicas": 2,
+              "base_latency_ms": 8
+            }
+          },
+          {
+            "id": "preset-ev-search",
+            "type": "database",
+            "category": "Data",
+            "name": "Live Log Search Index",
+            "technology": "Elasticsearch / OpenSearch",
+            "description": "Full-text indexing for real-time queries.",
+            "position": {
+              "x": 1160.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "search-engine",
+              "capacity_rps": 2400,
+              "replicas": 2,
+              "base_latency_ms": 12
+            }
+          },
+          {
+            "id": "preset-ev-notify",
+            "type": "worker",
+            "category": "Messaging",
+            "name": "Alert & Push Dispatcher",
+            "technology": "SES / FCM / Twilio",
+            "description": "Delivers real-time webhook and mobile push alerts.",
+            "position": {
+              "x": 1160.0,
+              "y": 400.0
+            },
+            "properties": {
+              "template_id": "notification-service",
+              "capacity_rps": 2000,
+              "replicas": 2,
+              "base_latency_ms": 16
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "e-ev-1",
+            "source": "preset-ev-user",
+            "target": "preset-ev-gw",
+            "label": "POST /events",
+            "type": "http",
+            "properties": {}
+          },
+          {
+            "id": "e-ev-2",
+            "source": "preset-ev-gw",
+            "target": "preset-ev-ingest",
+            "label": "",
+            "type": "http",
+            "properties": {}
+          },
+          {
+            "id": "e-ev-3",
+            "source": "preset-ev-ingest",
+            "target": "preset-ev-kafka",
+            "label": "Publish",
+            "type": "async-event",
+            "properties": {}
+          },
+          {
+            "id": "e-ev-4",
+            "source": "preset-ev-kafka",
+            "target": "preset-ev-nosql",
+            "label": "Persist",
+            "type": "async-event",
+            "properties": {}
+          },
+          {
+            "id": "e-ev-5",
+            "source": "preset-ev-kafka",
+            "target": "preset-ev-search",
+            "label": "Index",
+            "type": "async-event",
+            "properties": {}
+          },
+          {
+            "id": "e-ev-6",
+            "source": "preset-ev-kafka",
+            "target": "preset-ev-notify",
+            "label": "Alert",
+            "type": "async-event",
+            "properties": {}
+          }
+        ],
+        "canvas_settings": {}
+      },
+      "created_at": "2026-12-11T16:03:30.836647+00:00",
+      "updated_at": "2026-12-12T06:54:01.086866+00:00"
+    },
+    {
+      "id": "b1a661ca-3c2d-45a5-8aa4-0493f752ba5a",
+      "owner_token": "a3e9b974-86e6-4c10-9127-655d9fab4102",
+      "name": "Hi_Tutorial",
+      "description": "",
+      "architecture_json": {
+        "schema_version": 1,
+        "nodes": [
+          {
+            "id": "tour-client",
+            "type": "user",
+            "category": "External",
+            "name": "Web & Mobile Clients",
+            "technology": "HTTPS / Browser",
+            "description": "End-user traffic entering the system.",
+            "position": {
+              "x": 120.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "web-client",
+              "capacity_rps": 15000,
+              "max_capacity_rps": 15000
+            }
+          },
+          {
+            "id": "tour-api",
+            "type": "service",
+            "category": "Compute",
+            "name": "Order & Catalog API",
+            "technology": "FastAPI",
+            "description": "Core backend service handling read/write requests.",
+            "position": {
+              "x": 900.0,
+              "y": 120.0
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "replicas": 2,
+              "capacity_rps": 3000,
+              "base_latency_ms": 14,
+              "max_capacity_rps": 3000
+            }
+          },
+          {
+            "id": "node-006",
+            "type": "load-balancer",
+            "category": "Networking",
+            "name": "Load Balancer",
+            "technology": "NGINX",
+            "description": "Distributes traffic across service replicas.",
+            "position": {
+              "x": 380.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "load-balancer",
+              "capacity_rps": 15000,
+              "max_capacity_rps": 15000,
+              "replicas": 2
+            }
+          },
+          {
+            "id": "node-007",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Entry point that routes, rate-limits, and authenticates API calls.",
+            "position": {
+              "x": 640.0,
+              "y": 120.0
+            },
+            "properties": {
+              "template_id": "api-gateway"
+            }
+          },
+          {
+            "id": "node-008",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Entry point that routes, rate-limits, and authenticates API calls.",
+            "position": {
+              "x": 640.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "api-gateway"
+            }
+          },
+          {
+            "id": "node-009",
+            "type": "gateway",
+            "category": "Networking",
+            "name": "API Gateway",
+            "technology": "AWS API Gateway",
+            "description": "Entry point that routes, rate-limits, and authenticates API calls.",
+            "position": {
+              "x": 640.0,
+              "y": 400.0
+            },
+            "properties": {
+              "template_id": "api-gateway"
+            }
+          },
+          {
+            "id": "node-010",
+            "type": "service",
+            "category": "Compute",
+            "name": "Backend Service",
+            "technology": "FastAPI",
+            "description": "A backend REST or gRPC service handling business logic.",
+            "position": {
+              "x": 900.0,
+              "y": 400.0
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "replicas": 2,
+              "capacity_rps": 3000,
+              "max_capacity_rps": 3000
+            }
+          },
+          {
+            "id": "node-011",
+            "type": "service",
+            "category": "Compute",
+            "name": "Backend Service",
+            "technology": "FastAPI",
+            "description": "A backend REST or gRPC service handling business logic.",
+            "position": {
+              "x": 900.0,
+              "y": 260.0
+            },
+            "properties": {
+              "template_id": "backend-service",
+              "capacity_rps": 3000,
+              "max_capacity_rps": 3000,
+              "replicas": 2
+            }
+          },
+          {
+            "id": "node-012",
+            "type": "database",
+            "category": "Data",
+            "name": "Relational Database",
+            "technology": "PostgreSQL",
+            "description": "A SQL database for structured, relational data.",
+            "position": {
+              "x": 1160.0,
+              "y": 200.0
+            },
+            "properties": {
+              "template_id": "relational-database",
+              "replicas": 3
+            }
+          },
+          {
+            "id": "node-013",
+            "type": "cache",
+            "category": "Data",
+            "name": "Redis",
+            "technology": "Redis Cluster",
+            "description": "Sub-millisecond in-memory key-value store for caching, leaderboards, and pub/sub.",
+            "position": {
+              "x": 1160.0,
+              "y": 340.0
+            },
+            "properties": {
+              "template_id": "redis",
+              "replicas": 3,
+              "hit_ratio_pct": 85
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-003",
+            "source": "tour-client",
+            "target": "node-006",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-005",
+            "source": "node-006",
+            "target": "node-007",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-006",
+            "source": "node-007",
+            "target": "tour-api",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-008",
+            "source": "node-006",
+            "target": "node-008",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "top",
+              "targetHandle": "bottom"
+            }
+          },
+          {
+            "id": "edge-009",
+            "source": "node-006",
+            "target": "node-009",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "bottom",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-010",
+            "source": "node-009",
+            "target": "node-010",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-012",
+            "source": "node-008",
+            "target": "node-011",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-011",
+            "source": "tour-api",
+            "target": "node-012",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-013",
+            "source": "tour-api",
+            "target": "node-013",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "top"
+            }
+          },
+          {
+            "id": "edge-014",
+            "source": "node-011",
+            "target": "node-012",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-015",
+            "source": "node-011",
+            "target": "node-013",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "left"
+            }
+          },
+          {
+            "id": "edge-016",
+            "source": "node-010",
+            "target": "node-012",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "bottom"
+            }
+          },
+          {
+            "id": "edge-017",
+            "source": "node-010",
+            "target": "node-013",
+            "label": "",
+            "type": "http",
+            "properties": {
+              "sourceHandle": "right",
+              "targetHandle": "bottom"
+            }
+          }
+        ],
+        "canvas_settings": {}
+      },
+      "created_at": "2026-12-12T07:56:38.029157+00:00",
+      "updated_at": "2026-12-16T09:41:19.508602+00:00"
+    }
+  ]
+}
