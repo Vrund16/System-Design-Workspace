@@ -192,6 +192,7 @@ describe("AdvisorDrawer", () => {
         nodesById={nodesById}
         onSelectNodes={onSelectNodes}
         onApplyAutoFix={onApplyAutoFix}
+        onStartSimulation={vi.fn()}
       />
     );
 
