@@ -85,8 +85,6 @@ export function WorkspaceShell({
   presetCount = 8,
   onImportJsonFile,
   onExportJson,
-  onExportPng,
-  isExportingPng = false,
   healthState,
   onRecheckHealth,
   onNavigateDashboard,
