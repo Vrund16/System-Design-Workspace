@@ -323,8 +323,6 @@ export function WorkspaceShell({
         onOpenDocsModal={onOpenDocsModal}
         onImportJsonFile={onImportJsonFile}
         onExportJson={onExportJson}
-        onExportPng={onExportPng}
-        isExportingPng={isExportingPng}
         healthState={healthState}
         onRecheckHealth={onRecheckHealth}
         onNavigateDashboard={onNavigateDashboard}
