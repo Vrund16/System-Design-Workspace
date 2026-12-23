@@ -393,15 +393,18 @@ function CanvasInner({
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >
-      <div className="absolute top-3 left-3 z-10 flex max-w-[calc(100%-1.5rem)] flex-nowrap items-center gap-1.5 overflow-x-auto rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 shadow-xs backdrop-blur-xs sm:gap-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Floating Toolbar: horizontally scrollable & compact on mobile */}
+      <div className="absolute top-2 left-2 z-20 flex max-w-[calc(100%-1rem)] touch-pan-x flex-nowrap items-center gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white/95 px-1.5 py-1 shadow-xs backdrop-blur-xs sm:top-3 sm:left-3 sm:max-w-[calc(100%-1.5rem)] sm:gap-2 sm:px-2.5 sm:py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {onAddStarterNode ? (
           <Button
             variant="secondary"
             size="sm"
             onClick={onAddStarterNode}
+            className="shrink-0 whitespace-nowrap"
             leftIcon={<Plus className="h-3.5 w-3.5" aria-hidden="true" />}
           >
-            Add Sample Node
+            <span className="sm:hidden">Add</span>
+            <span className="hidden sm:inline">Add Sample Node</span>
           </Button>
         ) : null}
 
@@ -410,9 +413,10 @@ function CanvasInner({
             variant="primary"
             size="sm"
             onClick={() => setConnectSourceId(null)}
+            className="shrink-0 whitespace-nowrap"
             leftIcon={<X className="h-3.5 w-3.5" aria-hidden="true" />}
           >
-            Cancel Connect
+            Cancel
           </Button>
         ) : (
           <Button
@@ -424,6 +428,7 @@ function CanvasInner({
                 setConnectSourceId(selectedNodeList[0]);
               }
             }}
+            className="shrink-0 whitespace-nowrap"
             title="Select a node, click Connect, then click a target node"
             leftIcon={
               <ArrowRightLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -442,6 +447,7 @@ function CanvasInner({
               onDuplicateNode(selectedNodeList[0]);
             }
           }}
+          className="shrink-0 whitespace-nowrap"
           title="Duplicate selected node (Ctrl/Cmd+D)"
           leftIcon={<Copy className="h-3.5 w-3.5" aria-hidden="true" />}
         >
@@ -453,6 +459,7 @@ function CanvasInner({
           size="sm"
           disabled={!hasSelection}
           onClick={handleDeleteSelected}
+          className="shrink-0 whitespace-nowrap"
           title="Delete selected elements (Delete / Backspace)"
           leftIcon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
         >
@@ -464,10 +471,12 @@ function CanvasInner({
           size="sm"
           disabled={document.nodes.length === 0}
           onClick={handleTidyDiagram}
+          className="shrink-0 whitespace-nowrap"
           title="Auto-arrange nodes into clean left-to-right architectural layers (Ctrl/Cmd+L)"
           leftIcon={<LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />}
         >
-          Tidy Diagram
+          <span className="sm:hidden">Tidy</span>
+          <span className="hidden sm:inline">Tidy Diagram</span>
         </Button>
 
         {onClearCanvas ? (
@@ -476,10 +485,12 @@ function CanvasInner({
             size="sm"
             disabled={!hasElements}
             onClick={onClearCanvas}
+            className="shrink-0 whitespace-nowrap"
             title="Clear all components and connections from the canvas"
             leftIcon={<Eraser className="h-3.5 w-3.5" aria-hidden="true" />}
           >
-            Clear All
+            <span className="sm:hidden">Clear</span>
+            <span className="hidden sm:inline">Clear All</span>
           </Button>
         ) : null}
 
@@ -487,31 +498,35 @@ function CanvasInner({
           variant="ghost"
           size="sm"
           onClick={() => void fitView({ padding: 0.2 })}
+          className="shrink-0 whitespace-nowrap"
           leftIcon={<Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />}
         >
-          Fit View
+          <span className="sm:hidden">Fit</span>
+          <span className="hidden sm:inline">Fit View</span>
         </Button>
       </div>
 
       {activeConnectSourceId ? (
-        <div className="absolute top-16 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-900 shadow-xs">
+        <div className="absolute top-14 left-2 z-20 max-w-[calc(100%-1rem)] rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-900 shadow-xs sm:top-16 sm:left-3 sm:max-w-[calc(100%-1.5rem)]">
           Click any highlighted target component to connect (or press Esc to
           cancel).
         </div>
       ) : null}
 
+      {/* Empty Canvas Overlay: pt-16 prevents overlap with floating toolbar in mobile landscape */}
       {document.nodes.length === 0 ? (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-6">
-          <div className="pointer-events-auto max-w-sm rounded-xl border border-dashed border-slate-300 bg-white/95 p-6 text-center shadow-xs">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-4 pt-16 pb-4 sm:p-6">
+          <div className="pointer-events-auto w-full max-w-sm rounded-xl border border-dashed border-slate-300 bg-white/95 p-4 text-center shadow-xs sm:p-6">
             <h3 className="text-sm font-semibold text-slate-900">
               Empty Architecture Canvas
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              Drag or select a component from the catalog panel to place it on
-              the canvas, or add a sample component to begin.
+              Tap <span className="font-medium text-slate-800">Build</span> to
+              add components from the catalog, or add a sample component to
+              begin.
             </p>
             {onAddStarterNode ? (
-              <div className="mt-4">
+              <div className="mt-3 sm:mt-4">
                 <Button
                   variant="primary"
                   size="sm"
