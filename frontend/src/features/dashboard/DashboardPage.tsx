@@ -79,26 +79,27 @@ export function DashboardPage({
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="mx-auto max-w-5xl px-6 py-10">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5">
-            <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600 shadow-2xs">
-              <Layers className="h-5 w-5" aria-hidden="true" />
+      <div className="mx-auto max-w-5xl px-3 py-5 sm:px-6 sm:py-10">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:items-center sm:gap-4">
+          <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-600 shadow-2xs sm:h-11 sm:w-11">
+              <Layers className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </span>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 sm:text-2xl">
                 Software Architecture Projects
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-0.5 text-xs text-slate-600 sm:mt-1 sm:text-sm">
                 Design distributed systems, model traffic &amp; resilience, and export architecture blueprints.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               type="button"
               variant="primary"
+              size="sm"
               onClick={() => setIsCreateOpen(true)}
               leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
             >
@@ -107,8 +108,8 @@ export function DashboardPage({
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:mt-8 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5 sm:pb-4">
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-semibold text-slate-900">
@@ -116,7 +117,7 @@ export function DashboardPage({
                 </h2>
                 <Badge tone="neutral">{safeProjects.length}</Badge>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-[11px] text-slate-500 sm:text-xs">
                 Ordered by most recently updated &bull; Private to this browser workspace
               </p>
             </div>
@@ -147,12 +148,12 @@ export function DashboardPage({
               />
             </div>
           ) : isLoading ? (
-            <div className="py-12 text-center text-sm text-slate-500">
+            <div className="py-10 text-center text-xs text-slate-500 sm:py-12 sm:text-sm">
               Loading your workspace projects...
             </div>
           ) : safeProjects.length === 0 ? (
-            <div className="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-10 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-2xs">
+            <div className="mt-5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center sm:mt-6 sm:p-10">
+              <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-2xs sm:h-11 sm:w-11">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </div>
               <p className="mt-3 text-sm font-semibold text-slate-900">
@@ -178,26 +179,26 @@ export function DashboardPage({
               No projects match &ldquo;{searchQuery}&rdquo;.
             </div>
           ) : (
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-2.5 sm:space-y-3">
               {filteredProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="group flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all hover:border-blue-300 hover:shadow-xs"
+                  className="group flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition-all hover:border-blue-300 hover:shadow-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4"
                 >
-                  <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                  <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-3.5">
                     <ComponentSymbolBadge
                       categoryOrKind="architecture"
                       name={proj.name}
                       tech={proj.description}
                       size="lg"
-                      className="mt-0.5"
+                      className="mt-0.5 shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <button
                           type="button"
                           onClick={() => handleOpenProj(proj.id)}
-                          className="text-left text-sm font-bold text-slate-900 transition-colors group-hover:text-blue-700"
+                          className="truncate text-left text-sm font-bold text-slate-900 transition-colors group-hover:text-blue-700"
                         >
                           {proj.name}
                         </button>
@@ -219,7 +220,7 @@ export function DashboardPage({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 sm:border-t-0 sm:pt-0 sm:gap-2">
                     <Button
                       type="button"
                       variant="primary"
@@ -281,7 +282,7 @@ export function DashboardPage({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-[1px]">
           <form
             onSubmit={(e) => void handleCreateSubmit(e)}
-            className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl"
+            className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-5"
           >
             <div className="flex items-center gap-2.5">
               <ComponentSymbolBadge
