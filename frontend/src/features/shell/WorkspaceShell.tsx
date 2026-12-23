@@ -43,8 +43,6 @@ export interface WorkspaceShellProps {
   presetCount?: number;
   onImportJsonFile?: (file: File) => void;
   onExportJson?: () => void;
-  onExportPng?: () => void;
-  isExportingPng?: boolean;
   healthState: HealthLoadState;
   onRecheckHealth: () => void;
   onNavigateDashboard: () => void;
@@ -210,7 +208,6 @@ export function WorkspaceShell({
 
   const diagnosticsBody = (
     <div className="flex min-h-0 flex-1 flex-col">
-      {/* Clean Sub-Navigation for Simulation, Audit & Advisor */}
       <div
         role="tablist"
         aria-label="Diagnostics tools"
@@ -221,10 +218,11 @@ export function WorkspaceShell({
           role="tab"
           aria-selected={diagnosticsTab === "simulation"}
           onClick={() => setDiagnosticsTab("simulation")}
-          className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors ${diagnosticsTab === "simulation"
+          className={`flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-medium transition-colors sm:gap-1.5 sm:text-xs ${
+            diagnosticsTab === "simulation"
               ? "bg-white text-slate-900 shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
-            }`}
+          }`}
         >
           <Activity className="h-3.5 w-3.5 text-indigo-600" />
           <span>Simulate</span>
@@ -238,10 +236,11 @@ export function WorkspaceShell({
           role="tab"
           aria-selected={diagnosticsTab === "validation"}
           onClick={() => setDiagnosticsTab("validation")}
-          className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors ${diagnosticsTab === "validation"
+          className={`flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-medium transition-colors sm:gap-1.5 sm:text-xs ${
+            diagnosticsTab === "validation"
               ? "bg-white text-slate-900 shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
-            }`}
+          }`}
         >
           <ShieldAlert className="h-3.5 w-3.5 text-slate-600" />
           <span>Audit</span>
@@ -257,10 +256,11 @@ export function WorkspaceShell({
           role="tab"
           aria-selected={diagnosticsTab === "advisor"}
           onClick={() => setDiagnosticsTab("advisor")}
-          className={`flex items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors ${diagnosticsTab === "advisor"
+          className={`flex items-center justify-center gap-1 rounded-md py-1.5 text-[11px] font-medium transition-colors sm:gap-1.5 sm:text-xs ${
+            diagnosticsTab === "advisor"
               ? "bg-white text-slate-900 shadow-2xs"
               : "text-slate-600 hover:text-slate-900"
-            }`}
+          }`}
         >
           <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
           <span>Advisor</span>
@@ -272,7 +272,7 @@ export function WorkspaceShell({
         </button>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto p-3.5">
+      <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-3.5">
         {diagnosticsTab === "simulation" && simulationSlot ? (
           simulationSlot
         ) : diagnosticsTab === "advisor" && advisorSlot ? (
@@ -327,7 +327,7 @@ export function WorkspaceShell({
       />
 
       {bannerSlot ? (
-        <div className="shrink-0 border-b border-slate-200 bg-white px-3 py-2 sm:px-4">
+        <div className="shrink-0 border-b border-slate-200 bg-white px-2.5 py-1.5 sm:px-4 sm:py-2">
           {bannerSlot}
         </div>
       ) : null}
@@ -336,11 +336,11 @@ export function WorkspaceShell({
         {/* Primary Full-Height Architecture Canvas */}
         <main
           aria-label="Architecture Canvas"
-          className="relative h-full min-h-[240px] w-full min-w-0 flex-1 overflow-hidden bg-slate-50"
+          className="relative h-full min-h-[180px] w-full min-w-0 flex-1 overflow-hidden bg-slate-50"
         >
           {canvasSlot ?? (
-            <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] p-6">
-              <div className="max-w-md rounded-xl border border-slate-200 bg-white/95 p-6">
+            <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] p-4 sm:p-6">
+              <div className="max-w-md rounded-xl border border-slate-200 bg-white/95 p-5 sm:p-6">
                 <EmptyState
                   icon={<Compass className="h-5 w-5" aria-hidden="true" />}
                   title="Architecture Canvas"
@@ -351,12 +351,13 @@ export function WorkspaceShell({
           )}
         </main>
 
-        {/* Desktop Unified Studio Context Panel (Single Calm Panel with Spacious Widths) */}
+        {/* Desktop Unified Studio Context Panel */}
         {isPanelOpen ? (
           <aside
             aria-label={panelTitleMap[activeRail].title}
-            className={`hidden shrink-0 flex-col border-l border-slate-200 bg-white transition-[width] duration-150 lg:flex ${activeRail === "diagnostics" ? "w-[460px]" : "w-[360px]"
-              }`}
+            className={`hidden shrink-0 flex-col border-l border-slate-200 bg-white transition-[width] duration-150 lg:flex ${
+              activeRail === "diagnostics" ? "w-[460px]" : "w-[360px]"
+            }`}
           >
             <div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200 px-3.5">
               <div className="min-w-0">
@@ -391,7 +392,7 @@ export function WorkspaceShell({
           </aside>
         ) : null}
 
-        {/* Desktop Compact Activity Rail (Always Accessible) */}
+        {/* Desktop Compact Activity Rail */}
         <nav
           aria-label="Studio tools"
           className="hidden w-14 shrink-0 flex-col items-center justify-between border-l border-slate-200 bg-slate-50 py-2.5 lg:flex"
@@ -402,10 +403,11 @@ export function WorkspaceShell({
               onClick={() => selectRailMode("build")}
               aria-pressed={isPanelOpen && activeRail === "build"}
               title="Build: Browse & add architecture components"
-              className={`flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${isPanelOpen && activeRail === "build"
+              className={`flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${
+                isPanelOpen && activeRail === "build"
                   ? "bg-slate-900 text-white"
                   : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-                }`}
+              }`}
             >
               <Boxes className="h-4 w-4" aria-hidden="true" />
               <span>Build</span>
@@ -416,10 +418,11 @@ export function WorkspaceShell({
               onClick={() => selectRailMode("inspect")}
               aria-pressed={isPanelOpen && activeRail === "inspect"}
               title="Inspect: Edit selected node or connection properties"
-              className={`relative flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${isPanelOpen && activeRail === "inspect"
+              className={`relative flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${
+                isPanelOpen && activeRail === "inspect"
                   ? "bg-slate-900 text-white"
                   : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-                }`}
+              }`}
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               <span>Inspect</span>
@@ -433,10 +436,11 @@ export function WorkspaceShell({
               onClick={() => selectRailMode("diagnostics")}
               aria-pressed={isPanelOpen && activeRail === "diagnostics"}
               title="Diagnostics: Live simulation, audit findings & smart advisor"
-              className={`relative flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${isPanelOpen && activeRail === "diagnostics"
+              className={`relative flex w-11 flex-col items-center gap-1 rounded-lg py-2 text-[10px] font-semibold transition-colors ${
+                isPanelOpen && activeRail === "diagnostics"
                   ? "bg-slate-900 text-white"
                   : "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-                }`}
+              }`}
             >
               <Activity className="h-4 w-4" aria-hidden="true" />
               <span>Analyze</span>
@@ -472,10 +476,11 @@ export function WorkspaceShell({
         <aside
           aria-label={panelTitleMap[activeRail].title}
           aria-hidden={!isMobileDrawerOpen}
-          className={`fixed inset-y-0 right-0 z-40 flex w-[min(24rem,92vw)] flex-col border-l border-slate-200 bg-white shadow-xl transition-transform duration-200 ease-out lg:hidden ${isMobileDrawerOpen ? "translate-x-0" : "translate-x-full"
-            }`}
+          className={`fixed inset-y-0 right-0 z-40 flex w-[min(24rem,92vw)] flex-col border-l border-slate-200 bg-white shadow-xl transition-transform duration-200 ease-out lg:hidden ${
+            isMobileDrawerOpen ? "translate-x-0" : "translate-x-full"
+          }`}
         >
-          <div className="flex h-12 shrink-0 items-center justify-between border-b border-slate-200 px-4">
+          <div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200 px-3.5 sm:h-12 sm:px-4">
             <span className="text-xs font-semibold text-slate-900">
               {panelTitleMap[activeRail].title}
             </span>
@@ -499,7 +504,7 @@ export function WorkspaceShell({
       {/* Mobile / Tablet Bottom Switcher Bar (< lg) */}
       <nav
         aria-label="Mobile studio navigation"
-        className="flex h-12 shrink-0 items-center justify-around border-t border-slate-200 bg-white px-2 lg:hidden"
+        className="flex h-11 shrink-0 items-center justify-around border-t border-slate-200 bg-white px-2 sm:h-12 lg:hidden"
       >
         <button
           type="button"
@@ -507,10 +512,11 @@ export function WorkspaceShell({
             setActiveRail("build");
             setIsMobileDrawerOpen((prev) => !(prev && activeRail === "build"));
           }}
-          className={`flex min-w-[72px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[11px] font-semibold ${isMobileDrawerOpen && activeRail === "build"
+          className={`flex min-w-[68px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-semibold sm:min-w-[72px] sm:text-[11px] ${
+            isMobileDrawerOpen && activeRail === "build"
               ? "bg-slate-900 text-white"
               : "text-slate-600 hover:bg-slate-100"
-            }`}
+          }`}
         >
           <Boxes className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Build</span>
@@ -522,10 +528,11 @@ export function WorkspaceShell({
             setActiveRail("inspect");
             setIsMobileDrawerOpen((prev) => !(prev && activeRail === "inspect"));
           }}
-          className={`flex min-w-[72px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[11px] font-semibold ${isMobileDrawerOpen && activeRail === "inspect"
+          className={`flex min-w-[68px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-semibold sm:min-w-[72px] sm:text-[11px] ${
+            isMobileDrawerOpen && activeRail === "inspect"
               ? "bg-slate-900 text-white"
               : "text-slate-600 hover:bg-slate-100"
-            }`}
+          }`}
         >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Inspect</span>
@@ -539,10 +546,11 @@ export function WorkspaceShell({
               (prev) => !(prev && activeRail === "diagnostics")
             );
           }}
-          className={`flex min-w-[72px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[11px] font-semibold ${isMobileDrawerOpen && activeRail === "diagnostics"
+          className={`flex min-w-[68px] flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1 text-[10px] font-semibold sm:min-w-[72px] sm:text-[11px] ${
+            isMobileDrawerOpen && activeRail === "diagnostics"
               ? "bg-slate-900 text-white"
               : "text-slate-600 hover:bg-slate-100"
-            }`}
+          }`}
         >
           <Activity className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Analyze</span>
