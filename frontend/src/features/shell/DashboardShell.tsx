@@ -33,21 +33,26 @@ export function DashboardShell({
 }: DashboardShellProps) {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-900 text-white">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-900 text-white">
               <Layers className="h-4 w-4" aria-hidden="true" />
             </div>
-            <div>
-              <span className="text-sm font-semibold tracking-tight text-slate-900">
+            <div className="min-w-0 truncate">
+              <span className="text-sm font-semibold tracking-tight text-slate-900 sm:hidden">
+                AEW
+              </span>
+              <span className="hidden text-sm font-semibold tracking-tight text-slate-900 sm:inline">
                 Architecture Engineering Workspace
               </span>
-              <span className="ml-2 text-xs text-slate-500">Dashboard</span>
+              <span className="ml-2 hidden text-xs text-slate-500 md:inline">
+                Dashboard
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <BackendStatusPill
               healthState={healthState}
               onRecheck={onRecheckHealth}
@@ -57,18 +62,20 @@ export function DashboardShell({
                 variant="secondary"
                 size="sm"
                 onClick={onOpenWorkspaceShell}
+                className="shrink-0 whitespace-nowrap"
                 leftIcon={
                   <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
                 }
               >
-                Open Workspace Shell
+                <span className="hidden sm:inline">Open Workspace Shell</span>
+                <span className="sm:hidden">Workspace</span>
               </Button>
             ) : null}
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-6 py-8">
+      <main className="mx-auto max-w-6xl space-y-5 px-3 py-5 sm:space-y-6 sm:px-6 sm:py-8">
         {healthState.kind === "error" ? (
           <ErrorState
             title="Backend connection unavailable"
@@ -78,20 +85,21 @@ export function DashboardShell({
           />
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h1 className="text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
               Projects
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-0.5 text-xs text-slate-600 sm:mt-1 sm:text-sm">
               Create, organize, and validate software architecture designs.
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {headerBadge}
             <Button
               variant="primary"
+              size="sm"
               disabled={!onCreateProject}
               onClick={onCreateProject}
               leftIcon={<Plus className="h-4 w-4" aria-hidden="true" />}
